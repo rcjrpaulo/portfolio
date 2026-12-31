@@ -11,11 +11,8 @@ export function translateText(original) {
   return translation ? original.replace(text, () => translation) : original;
 }
 
-function translatableTextNodes(document) {
-  const { SHOW_TEXT, FILTER_ACCEPT, FILTER_REJECT } = document.defaultView.NodeFilter;
-  const walker = document.createTreeWalker(document.body, SHOW_TEXT, node =>
-    node.nodeValue.trim() && !node.parentElement.closest('script, style, .lang-switch') ? FILTER_ACCEPT : FILTER_REJECT
-  );
+function textNodes(document) {
+  const walker = document.createTreeWalker(document.body, document.defaultView.NodeFilter.SHOW_TEXT);
   const nodes = [];
 
   while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -43,7 +40,7 @@ function markActiveButton(document, language) {
 
 // O português é o próprio HTML: guarda o original de cada texto e volta a ele ao sair do inglês.
 export function createTranslator(document) {
-  const texts = translatableTextNodes(document).map(node => ({ node, original: node.nodeValue }));
+  const texts = textNodes(document).map(node => ({ node, original: node.nodeValue }));
   const images = [...document.querySelectorAll('img[alt]')].map(image => ({ image, original: image.alt }));
 
   return language => {
