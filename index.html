@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Cardoso | Squad Lead & Senior Software Engineer</title>
+<meta name="description" content="Paulo Cardoso — Squad Lead & Senior Software Engineer, AI Engineering e agentic workflows. Node.js, TypeScript, React Native e AWS. Projetos open source e produtos gratuitos para o Brasil.">
+<meta property="og:title" content="Paulo Cardoso | Portfólio">
+<meta property="og:description" content="Squad Lead & Senior Software Engineer | AI Engineering · Agentic Workflows | Node.js · TypeScript · React Native · AWS">
+<meta property="og:image" content="https://github.com/rcjrpaulo.png">
+<link rel="icon" href="https://github.com/rcjrpaulo.png">
+<style>
+:root{
+  --bg:#0a0a12; --bg2:#12101f; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09); --text:#f2f1fa; --muted:#a7a5bd; --accent:#8b5cf6; --accent2:#22d3ee;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+  radial-gradient(900px 500px at 50% -10%,rgba(139,92,246,.28),transparent 60%),
+  radial-gradient(700px 420px at 90% 30%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(700px 500px at 5% 75%,rgba(139,92,246,.12),transparent 60%);
+  pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 20px 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 26px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+.logo span{color:var(--accent2)}
+.navlinks{display:flex;gap:20px;font-size:.92rem}
+.navlinks a{color:var(--muted);text-decoration:none}
+.navlinks a:hover{color:var(--text)}
+@media(max-width:640px){.navlinks{display:none}}
+.hero{text-align:center;padding:26px 0 10px}
+.avatar{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 42px rgba(139,92,246,.55),0 0 90px rgba(34,211,238,.18)}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);font-weight:800;margin:20px 0 6px;background:linear-gradient(92deg,#fff 30%,var(--accent) 75%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1rem,2.6vw,1.18rem);color:var(--muted);max-width:680px;margin:0 auto}
+.role strong{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:.88rem;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;transition:.2s}
+.btn.primary{background:linear-gradient(92deg,var(--accent),#6d28d9);color:#fff;box-shadow:0 6px 26px rgba(139,92,246,.45)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(139,92,246,.6)}
+.btn.ghost{border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn.ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px;text-align:center}
+.stat b{display:block;font-size:1.55rem;background:linear-gradient(92deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.82rem;color:var(--muted)}
+section{margin-top:56px}
+.label{font-size:.8rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin-bottom:18px}
+.about{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;font-size:1.02rem;color:#d8d6ea}
+.about p+p{margin-top:14px}
+.about .hl{color:var(--accent2);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(139,92,246,.65);box-shadow:0 12px 38px rgba(139,92,246,.28);transform:translateY(-4px)}
+.card .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--bg2)}
+.card .shot.phone{object-fit:contain;padding:14px 0;background:linear-gradient(180deg,#17142b,#0d0b1a)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.18rem}
+.card p{color:var(--muted);font-size:.94rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(139,92,246,.14);color:#c4b5fd;border:1px solid rgba(139,92,246,.3)}
+.links{display:flex;gap:16px;font-size:.92rem;font-weight:700}
+.links a{color:var(--accent2);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links a.code{color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.mini{grid-template-columns:1fr}}
+.mini .item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;transition:.2s}
+.mini .item:hover{border-color:rgba(34,211,238,.5)}
+.mini h3{font-size:1rem;margin-bottom:5px}
+.mini p{color:var(--muted);font-size:.9rem}
+.mini a{color:var(--accent2);text-decoration:none;font-weight:700;font-size:.88rem}
+.timeline{position:relative;margin-left:10px;padding-left:28px;border-left:2px solid rgba(139,92,246,.35)}
+.job{position:relative;padding-bottom:30px}
+.job:last-child{padding-bottom:4px}
+.job::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(139,92,246,.8)}
+.job .when{font-size:.82rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2)}
+.job h3{font-size:1.15rem;margin:3px 0 2px}
+.job .where{color:var(--muted);font-weight:600;font-size:.95rem}
+.job p{color:var(--muted);font-size:.95rem;margin-top:7px;max-width:760px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:9px 17px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-weight:600;font-size:.92rem;transition:.2s}
+.skill:hover{border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.skill.ai{border-color:rgba(34,211,238,.55);color:var(--accent2)}
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.contact{grid-template-columns:1fr}}
+.contact a{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--text);transition:.2s}
+.contact a:hover{border-color:rgba(139,92,246,.65);box-shadow:0 10px 30px rgba(139,92,246,.25);transform:translateY(-3px)}
+.contact .ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:rgba(139,92,246,.16);display:grid;place-items:center}
+.contact .ic svg{width:24px;height:24px;fill:var(--accent2)}
+.contact b{display:block;font-size:1rem;letter-spacing:.5px}
+.contact span{color:var(--muted);font-size:.88rem}
+.contact .arrow{margin-left:auto;color:var(--muted);font-size:1.2rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;padding-top:24px;border-top:1px solid var(--border)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">paulo<span>.cardoso</span></div>
+    <div class="navlinks">
+      <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#skills">Skills</a><a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <img class="avatar" src="https://github.com/rcjrpaulo.png" alt="Foto de Paulo Cardoso">
+    <h1>Paulo Cardoso</h1>
+    <p class="role"><strong>Squad Lead &amp; Senior Software Engineer</strong><br>
+    AI Engineering · Agentic Workflows · Node.js · TypeScript · React Native · AWS</p>
+    <div class="pill"><span class="dot"></span> Ribeirão Preto, SP · Brasil</div>
+    <div class="cta">
+      <a class="btn primary" href="#projetos">Ver projetos</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/paulo-c-2bb883208" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/rcjrpaulo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10 anos</b><span>de engenharia de software</span></div>
+      <div class="stat"><b>7</b><span>produtos gratuitos no ar</span></div>
+      <div class="stat"><b>Mobile + Backend</b><span>pagamentos e integrações</span></div>
+      <div class="stat"><b>AI-first</b><span>agentes no fluxo de entrega</span></div>
+    </div>
+  </header>
+
+  <section id="sobre" class="reveal">
+    <div class="label">Sobre</div>
+    <h2>Engenharia que entrega, com IA no processo</h2>
+    <div class="about">
+      <p>Sou Squad Lead e engenheiro de software sênior com <span class="hl">10 anos construindo e operando sistemas em produção</span>, hoje liderando uma squad na Mesa Mobile Thinking em mobile, backend, pagamentos e integrações.</p>
+      <p>Meu trabalho recente é focado em <span class="hl">engenharia de software assistida por IA e fluxos agênticos</span>: skills e workflows de agentes para Claude Code, Codex e Cursor, integrações MCP e engenharia de prompt/contexto para planejamento, investigação de incidentes e entrega de correções.</p>
+      <p>Fora do trabalho, construo <span class="hl">ferramentas gratuitas para o público brasileiro</span> — do Te Entendo, app open source de comunicação alternativa, a sites utilitários que rodam 100% no navegador, sem cadastro e sem coletar dados. Valorizo arquitetura, code review, observabilidade e mentoria de engenheiros.</p>
+    </div>
+  </section>
+
+  <section id="projetos" class="reveal">
+    <div class="label">Projetos em evidência</div>
+    <h2>Produtos no ar, código aberto</h2>
+    <div class="grid">
+
+      <article class="card">
+        <img class="shot phone" src="https://raw.githubusercontent.com/rcjrpaulo/TeEntendo/main/docs/img/01-botoes.png" alt="Te Entendo — tela de botões que falam" loading="lazy">
+        <div class="body">
+          <h3>Te Entendo</h3>
+          <p>App Android gratuito de comunicação alternativa (CAA): botões grandes com foto e texto que falam, aba de frases, símbolos ARASAAC, personalização com fotos e voz da família e trava do app. Sem anúncios, sem cadastro e sem coleta de dados.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Acessibilidade</span><span class="tag">ARASAAC</span><span class="tag">Open source</span></div>
+          <div class="links"><a class="code" href="https://github.com/rcjrpaulo/TeEntendo" target="_blank" rel="noopener">Ver código →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/codigo-do-zero/main/docs/prints/inicio.png" alt="Código do Zero — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Código do Zero</h3>
+          <p>Curso gratuito e interativo de Python em português: o aluno escreve e roda Python de verdade direto no navegador (Pyodide/WebAssembly), com exercícios corrigidos na hora, 45 aulas em 13 módulos, progresso e certificado gerados no aparelho.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Pyodide</span><span class="tag">WebAssembly</span><span class="tag">Educação</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/codigo-do-zero/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/codigo-do-zero" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/curriculo-pronto/main/docs/prints/inicio.png" alt="Currículo Pronto — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Currículo Pronto</h3>
+          <p>Gerador de currículo 100% no navegador: 6 modelos, exporta PDF e Word, e os dados ficam só no aparelho de quem usa. Em volta, mais de 100 páginas de exemplos por profissão, guias e geradores de carta e mensagem de envio.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Static site</span><span class="tag">SEO programático</span><span class="tag">Privacidade</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/curriculo-pronto/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/curriculo-pronto" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/quanto-fica/main/docs/prints/inicio.png" alt="Quanto Fica — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Quanto Fica</h3>
+          <p>17 calculadoras trabalhistas e financeiras (salário líquido, rescisão, FGTS, CLT x PJ, financiamento Price x SAC) com a conta passo a passo, tabelas do ano certo e fontes oficiais. São 538 páginas geradas, sem servidor e sem cadastro.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Fintech</span><span class="tag">Static site</span><span class="tag">SEO programático</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/quanto-fica/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/quanto-fica" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/carteira-na-mao/main/docs/prints/inicio.png" alt="Carteira na Mão — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Carteira na Mão</h3>
+          <p>Estudo gratuito para a prova teórica da CNH: simulado no formato da prova (30 questões, 60 minutos), treino por assunto com explicação e base legal, revisão das erradas e catálogo de placas em SVG. Tudo estático, sem cadastro.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Educação</span><span class="tag">Static site</span><span class="tag">SVG</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/carteira-na-mao/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/carteira-na-mao" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/imprime-ai/main/docs/prints/inicio.png" alt="Imprime Aí — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Imprime Aí</h3>
+          <p>Gerador de atividades escolares para imprimir em A4 ou jogar online: caça-palavras, cruzadinha, sudoku, labirinto, continhas e caligrafia. Cada folha tem um código na URL que reproduz exatamente a mesma atividade.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Educação</span><span class="tag">Geradores</span><span class="tag">Print</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/imprime-ai/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/imprime-ai" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/rcjrpaulo/proximo-capitulo/main/docs/prints/inicio.png" alt="Próximo Capítulo — página inicial" loading="lazy">
+        <div class="body">
+          <h3>Próximo Capítulo</h3>
+          <p>Novelas curtas em formato de conversa, em episódios de ~5 minutos para ler no celular. Ficção original criada com apoio de IA e identificada assim no site; episódio novo entra no ar sozinho, publicado por GitHub Actions na data programada.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Mobile-first</span><span class="tag">GitHub Actions</span><span class="tag">Conteúdo</span></div>
+          <div class="links"><a href="https://rcjrpaulo.github.io/proximo-capitulo/" target="_blank" rel="noopener">Abrir site →</a><a class="code" href="https://github.com/rcjrpaulo/proximo-capitulo" target="_blank" rel="noopener">Código</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <h3>Como esses produtos são feitos</h3>
+          <p>Um padrão consistente: sites 100% estáticos, sem login, sem banco e sem servidor — os dados ficam no aparelho de quem usa. Build em Node, conteúdo validado por testes, SEO programático e publicação automática no GitHub Pages. É a mesma disciplina de produção aplicada a produtos gratuitos.</p>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Testes</span><span class="tag">CI/CD</span><span class="tag">GitHub Pages</span><span class="tag">Privacidade</span></div>
+          <div class="links"><a href="https://github.com/rcjrpaulo?tab=repositories" target="_blank" rel="noopener">Todos os repositórios →</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="mini">
+      <div class="item"><h3>laravel-boilerplate-inertia</h3><p>Painel administrativo Laravel 13 + Inertia + Vue 3 + AdminLTE, com login, papéis/permissões, API Sanctum e testes.</p><a href="https://github.com/rcjrpaulo/laravel-boilerplate-inertia" target="_blank" rel="noopener">Ver código →</a></div>
+      <div class="item"><h3>origo-api + origo-web</h3><p>API REST Laravel 13 + Sanctum e front Nuxt de clientes e planos, com Docker e cobertura alta de testes.</p><a href="https://github.com/rcjrpaulo/origo-api" target="_blank" rel="noopener">Ver código →</a></div>
+      <div class="item"><h3>be-the-hero</h3><p>Plataforma full stack para ONGs: API Node/Express, web React e app React Native (Expo) para doadores.</p><a href="https://github.com/rcjrpaulo/be-the-hero" target="_blank" rel="noopener">Ver código →</a></div>
+      <div class="item"><h3>chuva-meteorica</h3><p>Jogo de navegador controlado por gestos na webcam (ml5/p5): treine as poses e desvie dos meteoros com o corpo.</p><a href="https://github.com/rcjrpaulo/chuva-meteorica" target="_blank" rel="noopener">Ver código →</a></div>
+    </div>
+  </section>
+
+  <section id="experiencia" class="reveal">
+    <div class="label">Experiência</div>
+    <h2>Trajetória</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">Jul 2021 — hoje</div>
+        <h3>Squad Lead &amp; Software Engineering Specialist</h3>
+        <div class="where">Mesa Mobile Thinking</div>
+        <p>Liderança de squad em produto de grande escala (Premmia), atravessando mobile, backend, pagamentos e integrações. Foco atual em AI Engineering: workflows agênticos, skills para agentes de código, integrações MCP e engenharia de contexto aplicadas ao ciclo de entrega.</p>
+      </div>
+      <div class="job">
+        <div class="when">Mar 2018 — Jul 2021</div>
+        <h3>Software Engineer</h3>
+        <div class="where">Agily Tecnologia</div>
+        <p>Desenvolvimento de software em produção por mais de 3 anos, consolidando a base em backend, APIs e entrega contínua.</p>
+      </div>
+      <div class="job">
+        <div class="when">Set 2016 — Mar 2018</div>
+        <h3>Fullstack Developer</h3>
+        <div class="where">Cohros</div>
+        <p>Desenvolvimento full stack no Sigep, plataforma de RH — início da trajetória profissional, do banco de dados à interface.</p>
+      </div>
+      <div class="job">
+        <div class="when">2016 — 2019</div>
+        <h3>Bacharelado em Ciência da Computação</h3>
+        <div class="where">UNIP</div>
+        <p>Formação em ciência da computação, cursada em paralelo com os primeiros anos de atuação profissional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="label">Skills</div>
+    <h2>Stack e especialidades</h2>
+    <div class="skills">
+      <span class="skill ai">AI Engineering</span><span class="skill ai">Agentic Workflows</span><span class="skill ai">MCP</span><span class="skill ai">Prompt &amp; Context Engineering</span><span class="skill ai">Claude Code · Codex · Cursor</span>
+      <span class="skill">TypeScript</span><span class="skill">Node.js</span><span class="skill">React Native</span><span class="skill">React</span><span class="skill">PostgreSQL</span><span class="skill">AWS</span><span class="skill">CI/CD</span>
+      <span class="skill">Arquitetura de software</span><span class="skill">Pagamentos e integrações</span><span class="skill">Observabilidade</span><span class="skill">Code review</span><span class="skill">Mentoria</span><span class="skill">Liderança de squad</span>
+    </div>
+  </section>
+
+  <section id="contato" class="reveal">
+    <div class="label">Contato</div>
+    <h2>Vamos conversar</h2>
+    <div class="contact">
+      <a href="https://www.linkedin.com/in/paulo-c-2bb883208" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></span>
+        <span><b>LINKEDIN</b><span>Experiência completa e contato profissional</span></span><span class="arrow">→</span>
+      </a>
+      <a href="https://github.com/rcjrpaulo" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.41.79v3.9c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+        <span><b>GITHUB</b><span>Código dos projetos e produtos no ar</span></span><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>© <span id="ano"></span> Paulo Cardoso · Feito com HTML, CSS e JS — sem framework, publicado no GitHub Pages.</footer>
+</div>
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
