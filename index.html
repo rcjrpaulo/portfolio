@@ -103,7 +103,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;pad
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 .lang-switch{display:flex;justify-content:flex-end;gap:10px;padding-bottom:18px}
-.lang-btn{appearance:none;background:var(--card);border:1px solid var(--border);color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;letter-spacing:2px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;appearance:none;background:var(--card);border:1px solid var(--border);color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;letter-spacing:2px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:.2s}
 .lang-btn:hover{color:var(--text);border-color:rgba(139,92,246,.6)}
 .lang-btn.active{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 18px rgba(139,92,246,.55)}
 .lang-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
@@ -113,8 +113,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;pad
 <body>
 <div class="wrap">
   <div class="lang-switch" role="group" aria-label="Language / Idioma">
-    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENGLISH</button>
-    <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PORTUGUÊS</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false"><span aria-hidden="true">🇺🇸</span>ENGLISH</button>
+    <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true"><span aria-hidden="true">🇧🇷</span>PORTUGUÊS</button>
   </div>
   <nav>
     <div class="logo">paulo<span>.cardoso</span></div>
