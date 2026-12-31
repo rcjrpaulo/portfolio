@@ -1,0 +1,62 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de desenvolvimento. A página não tem dependência nem build.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "start": "python3 -m http.server 8000",
+    "lint": "eslint . --max-warnings 0 && html-validate index.html",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test --test-concurrency=2 \"tests/*.test.js\"",
+    "coverage": "c8 npm test"
+  },
+  "c8": {
+    "all": true,
+    "include": [
+      "js/**"
+    ],
+    "reporter": [
+      "text",
+      "html"
+    ],
+    "check-coverage": true,
+    "lines": 99,
+    "functions": 99,
+    "branches": 99,
+    "statements": 99
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix --max-warnings 0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.html": [
+      "html-validate",
+      "prettier --write"
+    ],
+    "*.{json,css,yml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "globals": "^17.15.1",
+    "html-validate": "^11.30.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "minimatch@>=7": "^11.0.31",
+    "glob@>=9": "^15.0.20",
+    "test-exclude@>=7": "^8.0.0"
+  }
+}

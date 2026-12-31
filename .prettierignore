@@ -1,0 +1,7 @@
+# Gerados e instalados
+/coverage/
+/node_modules/
+/package-lock.json
+
+# Textos são formatados à mão
+*.md
