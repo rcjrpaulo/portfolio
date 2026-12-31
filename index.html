@@ -135,7 +135,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;pad
       <a class="btn ghost" href="https://github.com/rcjrpaulo" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>10 anos</b><span>de engenharia de software</span></div>
+      <div class="stat"><b><data class="anos-exp">10</data> anos</b><span>de engenharia de software</span></div>
       <div class="stat"><b>7</b><span>produtos gratuitos no ar</span></div>
       <div class="stat"><b>Mobile + Backend</b><span>pagamentos e integrações</span></div>
       <div class="stat"><b>AI-first</b><span>agentes no fluxo de entrega</span></div>
@@ -146,7 +146,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;pad
     <div class="label">Sobre</div>
     <h2>Engenharia que entrega, com IA no processo</h2>
     <div class="about">
-      <p>Sou Squad Lead e engenheiro de software especialista com <span class="hl">10 anos construindo e operando sistemas em produção</span>, hoje liderando uma squad na Mesa Mobile Thinking em mobile, backend, pagamentos e integrações.</p>
+      <p>Sou Squad Lead e engenheiro de software especialista com <span class="hl"><data class="anos-exp">10</data> anos construindo e operando sistemas em produção</span>, hoje liderando uma squad na Mesa Mobile Thinking em mobile, backend, pagamentos e integrações.</p>
       <p>Meu trabalho recente é focado em <span class="hl">engenharia de software assistida por IA e fluxos agênticos</span>: skills e workflows de agentes para Claude Code, Codex e Cursor, integrações MCP e engenharia de prompt/contexto para planejamento, investigação de incidentes e entrega de correções.</p>
       <p>Fora do trabalho, construo <span class="hl">ferramentas gratuitas para o público brasileiro</span> — do Te Entendo, app open source de comunicação alternativa, a sites utilitários que rodam 100% no navegador, sem cadastro e sem coletar dados. Valorizo arquitetura, code review, observabilidade e mentoria de engenheiros.</p>
     </div>
@@ -306,17 +306,24 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:64px;pad
 </div>
 <script>
 document.getElementById('ano').textContent = new Date().getFullYear();
+// Anos completos de experiência desde o primeiro emprego (set/2016); o "10" no HTML é só o valor sem JS.
+const CAREER_START = {year: 2016, month: 9};
+function yearsOfExperience(now = new Date()){
+  const years = now.getFullYear() - CAREER_START.year;
+  return now.getMonth() + 1 >= CAREER_START.month ? years : years - 1;
+}
+document.querySelectorAll('.anos-exp').forEach(el => { el.textContent = yearsOfExperience(); });
 const I18N_EN = {
   "Sobre":"About","Projetos":"Projects","Experiência":"Experience","Contato":"Contact",
   "Ribeirão Preto, SP · Brasil":"Ribeirão Preto, SP · Brazil",
   "Ver projetos":"View projects",
-  "10 anos":"10 years","de engenharia de software":"of software engineering",
+  "anos":"years","de engenharia de software":"of software engineering",
   "produtos gratuitos no ar":"free products live",
   "pagamentos e integrações":"payments & integrations",
   "agentes no fluxo de entrega":"agents in the delivery workflow",
   "Engenharia que entrega, com IA no processo":"Engineering that ships, with AI in the process",
   "Sou Squad Lead e engenheiro de software especialista com":"I'm a Squad Lead and specialist software engineer with",
-  "10 anos construindo e operando sistemas em produção":"10 years building and running production systems",
+  "anos construindo e operando sistemas em produção":"years building and running production systems",
   ", hoje liderando uma squad na Mesa Mobile Thinking em mobile, backend, pagamentos e integrações.":", currently leading a squad at Mesa Mobile Thinking across mobile, backend, payments and integrations.",
   "Meu trabalho recente é focado em":"My recent work focuses on",
   "engenharia de software assistida por IA e fluxos agênticos":"AI-assisted software engineering and agentic workflows",
