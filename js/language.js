@@ -57,13 +57,23 @@ export function createTranslator(document) {
   };
 }
 
+const supported = language => (Object.hasOwn(META, language) ? language : null);
+
 // The browser may block localStorage: the page works the same, it just does not remember the choice.
 function readSavedLanguage(window) {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'pt';
+    return supported(window.localStorage.getItem(STORAGE_KEY));
   } catch {
-    return 'pt';
+    return null;
   }
+}
+
+// A link with ?lang=en wins, then the choice of a previous visit, then the language of the browser.
+function initialLanguage(window) {
+  const fromLink = supported(new URLSearchParams(window.location.search).get('lang'));
+  const fromBrowser = /^pt\b/i.test(window.navigator.language) ? 'pt' : 'en';
+
+  return fromLink ?? readSavedLanguage(window) ?? fromBrowser;
 }
 
 function saveLanguage(window, language) {
@@ -86,5 +96,6 @@ export function startLanguageSwitch(window) {
     button.addEventListener('click', () => choose(button.dataset.lang));
   });
 
-  choose(readSavedLanguage(window));
+  // Only a click is a choice: what came from the link or the browser is not saved.
+  translate(initialLanguage(window));
 }

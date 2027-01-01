@@ -91,6 +91,31 @@ describe('language switch on the page', () => {
     assert.equal(document.documentElement.lang, 'pt-BR');
   });
 
+  it('opens in English in a browser that is not in Portuguese, without saving it as a choice', () => {
+    open({ browserLanguage: 'en-US' });
+    startLanguageSwitch(window);
+
+    assert.equal(document.documentElement.lang, 'en');
+    assert.equal(window.localStorage.getItem('portfolio-lang'), null);
+  });
+
+  it('the saved choice wins over the language of the browser', () => {
+    open({ browserLanguage: 'en-US', savedLanguage: 'pt' });
+    startLanguageSwitch(window);
+
+    assert.equal(document.documentElement.lang, 'pt-BR');
+  });
+
+  it('a link with ?lang wins over everything and an unknown value is ignored', () => {
+    open({ query: '?lang=en', savedLanguage: 'pt' });
+    startLanguageSwitch(window);
+    assert.equal(document.documentElement.lang, 'en');
+
+    open({ query: '?lang=toString' });
+    startLanguageSwitch(window);
+    assert.equal(document.documentElement.lang, 'pt-BR');
+  });
+
   it('with localStorage blocked the switch keeps working', () => {
     blockLocalStorage(window);
     startLanguageSwitch(window);

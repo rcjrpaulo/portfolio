@@ -7,8 +7,8 @@ export const textOf = element => element.textContent.replace(/\s+/g, ' ').trim()
 
 // The real page in a new window. jsdom has no IntersectionObserver: this one keeps what is observed and lets the
 // test say what showed up on the screen.
-export function openPage({ savedLanguage } = {}) {
-  const { window } = new JSDOM(HTML, { url: 'http://localhost/' });
+export function openPage({ savedLanguage, browserLanguage = 'pt-BR', query = '' } = {}) {
+  const { window } = new JSDOM(HTML, { url: `http://localhost/${query}` });
   const scroll = { options: null, observed: new Set() };
 
   window.IntersectionObserver = class {
@@ -25,6 +25,8 @@ export function openPage({ savedLanguage } = {}) {
       scroll.observed.delete(element);
     }
   };
+
+  Object.defineProperty(window.navigator, 'language', { value: browserLanguage });
 
   if (savedLanguage) window.localStorage.setItem('portfolio-lang', savedLanguage);
 

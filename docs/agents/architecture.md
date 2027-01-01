@@ -15,6 +15,7 @@ index.html ── js/main.js ── js/app.js ─┬─ experience.js   year and
   test open the real page in another window.
 - **The order in `app.js` matters:** the numbers go in before the language, because the translator keeps the original text of each
   node at the moment it starts.
+- **Which language opens:** `?lang=en` or `?lang=pt` in the address, then the choice saved by a click, then the browser language.
 - **`language.js` does not know the texts**, only the mechanism. The texts are in `translations.js`.
 - **A new module** gets a `modulepreload` line in `index.html`. Without it the browser only discovers the file after reading
   the one that imports it. A test checks this.

@@ -6,7 +6,7 @@ statements (`c8` field of `package.json`).
 | File | What it protects |
 | --- | --- |
 | `tests/experience.test.js` | Month in which one more year is completed, turn of the year |
-| `tests/language.test.js` | Translation, exact return to Portuguese, remembered choice, blocked storage |
+| `tests/language.test.js` | Translation, exact return to Portuguese, remembered choice, `?lang=` link, browser language, blocked storage |
 | `tests/reveal.test.js` | A section shows up once, only when it enters the screen |
 | `tests/page.test.js` | Assembled page and content: missing or leftover translation, internal links, `modulepreload` |
 

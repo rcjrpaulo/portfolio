@@ -55,8 +55,14 @@ export const TEXT_EN = {
     'A consistent pattern: 100% static sites, with no login, database or server — user data stays on their device. Node builds, test-validated content, programmatic SEO and automatic publishing to GitHub Pages. The same production discipline, applied to free products.',
   Testes: 'Testing',
   'Todos os repositórios →': 'All repositories →',
-  'Painel administrativo Laravel 13 + Inertia + Vue 3 + AdminLTE, com login, papéis/permissões, API Sanctum e testes.':
-    'Laravel 13 + Inertia + Vue 3 + AdminLTE admin panel, with login, roles/permissions, a Sanctum API and tests.',
+  'Agentes de IA com regras claras': 'AI agents with clear rules',
+  'Cada repositório traz um AGENTS.md, guias e skills para planejar, implementar, revisar e testar com agentes. Hooks e CI cobram lint, testes e cobertura mínima de pessoas e de agentes.':
+    'Every repository has an AGENTS.md, guides and skills to plan, implement, review and test with agents. Hooks and CI hold people and agents to the same lint, tests and minimum coverage.',
+  'Ver um exemplo →': 'See an example →',
+  'Projeto de estudo em TypeScript de ponta a ponta: API Node com PostgreSQL, MongoDB e Redis, web em React e app em React Native, com testes de integração em bancos reais.':
+    'End-to-end TypeScript study project: Node API with PostgreSQL, MongoDB and Redis, React web app and React Native app, with integration tests against real databases.',
+  'Painel administrativo Laravel 13 + Inertia + Vue 3, com login, papéis/permissões, API Sanctum e testes.':
+    'Laravel 13 + Inertia + Vue 3 admin panel, with login, roles/permissions, a Sanctum API and tests.',
   'API REST Laravel 13 + Sanctum e front Nuxt de clientes e planos, com Docker e cobertura alta de testes.':
     'Laravel 13 + Sanctum REST API and Nuxt front end for clients and plans, with Docker and high test coverage.',
   'Plataforma full stack para ONGs: API Node/Express, web React e app React Native (Expo) para doadores.':
