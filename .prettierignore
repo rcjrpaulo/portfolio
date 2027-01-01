@@ -1,7 +1,7 @@
-# Gerados e instalados
+# Generated and installed
 /coverage/
 /node_modules/
 /package-lock.json
 
-# Textos são formatados à mão
+# Texts are formatted by hand
 *.md

@@ -2,7 +2,7 @@
   "name": "portfolio",
   "private": true,
   "type": "module",
-  "description": "Ferramentas de desenvolvimento. A página não tem dependência nem build.",
+  "description": "Development tools. The page has no dependency and no build.",
   "engines": {
     "node": ">=22"
   },

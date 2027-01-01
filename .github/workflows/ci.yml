@@ -1,4 +1,4 @@
-# O GitHub Pages publica a main direto, sem passar por aqui. Por isso o CI roda também nela.
+# GitHub Pages publishes main directly, without going through here. That is why CI also runs on it.
 name: CI
 
 on:
@@ -13,12 +13,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verificar:
-    name: Lint, HTML, formatação e testes
+  verify:
+    name: Lint, HTML, formatting and tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Actions oficiais presas ao commit da versão (o Dependabot atualiza).
+      # Official actions pinned to the commit of the version (Dependabot updates them).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
