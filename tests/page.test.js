@@ -3,32 +3,32 @@ import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { startPortfolio } from '../js/app.js';
 import { ALT_EN, META, TEXT_EN } from '../js/translations.js';
-import { abrirPagina, texto } from './apoio.js';
+import { openPage, textOf } from './support.js';
 
-// Nomes próprios que ficam em português também na versão em inglês.
-const NOMES = ['Código do Zero', 'Currículo Pronto', 'Carteira na Mão', 'Imprime Aí', 'Próximo Capítulo'];
+// Proper names that stay in Portuguese in the English version too.
+const PROPER_NAMES = ['Código do Zero', 'Currículo Pronto', 'Carteira na Mão', 'Imprime Aí', 'Próximo Capítulo'];
 
-function textosDaPagina({ window, document }) {
-  const caminho = document.createTreeWalker(document.body, window.NodeFilter.SHOW_TEXT);
-  const textos = [];
+function pageTexts({ window, document }) {
+  const walker = document.createTreeWalker(document.body, window.NodeFilter.SHOW_TEXT);
+  const texts = [];
 
-  while (caminho.nextNode()) {
-    const conteudo = texto(caminho.currentNode);
-    if (conteudo && !caminho.currentNode.parentElement.closest('.lang-switch')) textos.push(conteudo);
+  while (walker.nextNode()) {
+    const content = textOf(walker.currentNode);
+    if (content && !walker.currentNode.parentElement.closest('.lang-switch')) texts.push(content);
   }
 
-  return textos;
+  return texts;
 }
 
-describe('a página montada', () => {
-  it('mostra o ano atual e os anos de experiência nos dois lugares', () => {
-    const { window, document } = abrirPagina();
+describe('the assembled page', () => {
+  it('shows the current year and the years of experience in both places', () => {
+    const { window, document } = openPage();
     startPortfolio(window, new Date(2030, 0, 15));
-    const anos = [...document.querySelectorAll('.anos-exp')];
+    const years = [...document.querySelectorAll('.years-experience')];
 
-    assert.match(texto(document.querySelector('footer')), /^© 2030 Paulo Cardoso/);
+    assert.match(textOf(document.querySelector('footer')), /^© 2030 Paulo Cardoso/);
     assert.deepEqual(
-      anos.map(elemento => [elemento.textContent, elemento.getAttribute('value')]),
+      years.map(element => [element.textContent, element.getAttribute('value')]),
       [
         ['13', '13'],
         ['13', '13'],
@@ -36,49 +36,49 @@ describe('a página montada', () => {
     );
   });
 
-  it('em inglês mantém os números calculados', () => {
-    const { window, document } = abrirPagina({ idiomaSalvo: 'en' });
+  it('keeps the calculated numbers in English', () => {
+    const { window, document } = openPage({ savedLanguage: 'en' });
     startPortfolio(window, new Date(2030, 0, 15));
 
-    assert.equal(texto(document.querySelector('.stat')), '13 yearsof software engineering');
-    assert.match(texto(document.querySelector('footer')), /^© 2030 Paulo Cardoso · Built with/);
+    assert.equal(textOf(document.querySelector('.stat')), '13 yearsof software engineering');
+    assert.match(textOf(document.querySelector('footer')), /^© 2030 Paulo Cardoso · Built with/);
   });
 
-  it('main.js liga tudo na janela do navegador, na data de hoje', async () => {
-    const { window, document, rolagem } = abrirPagina();
+  it('main.js connects everything in the browser window, on the current date', async () => {
+    const { window, document, scroll } = openPage();
     globalThis.window = window;
 
     await import('../js/main.js');
 
-    assert.match(texto(document.querySelector('footer')), new RegExp(`^© ${new Date().getFullYear()} `));
-    assert.equal(rolagem.observados.size, document.querySelectorAll('.reveal').length);
+    assert.match(textOf(document.querySelector('footer')), new RegExp(`^© ${new Date().getFullYear()} `));
+    assert.equal(scroll.observed.size, document.querySelectorAll('.reveal').length);
     delete globalThis.window;
   });
 });
 
-describe('conteúdo', () => {
-  it('todo texto com acento tem versão em inglês', () => {
-    const semTraducao = textosDaPagina(abrirPagina()).filter(
-      conteudo => /[à-ú]/i.test(conteudo) && !(conteudo in TEXT_EN) && !NOMES.includes(conteudo)
+describe('content', () => {
+  it('every text with an accent has an English version', () => {
+    const untranslated = pageTexts(openPage()).filter(
+      content => /[à-ú]/i.test(content) && !(content in TEXT_EN) && !PROPER_NAMES.includes(content)
     );
 
-    assert.deepEqual(semTraducao, []);
+    assert.deepEqual(untranslated, []);
   });
 
-  it('nenhuma tradução ficou sobrando depois de um texto mudar', () => {
-    const pagina = abrirPagina();
-    const textos = new Set(textosDaPagina(pagina));
-    const alts = [...pagina.document.images].map(imagem => imagem.alt);
+  it('no translation was left over after a text changed', () => {
+    const page = openPage();
+    const texts = new Set(pageTexts(page));
+    const alts = [...page.document.images].map(image => image.alt);
 
     assert.deepEqual(
-      Object.keys(TEXT_EN).filter(chave => !textos.has(chave)),
+      Object.keys(TEXT_EN).filter(key => !texts.has(key)),
       []
     );
     assert.deepEqual(Object.keys(ALT_EN).sort(), alts.sort());
   });
 
-  it('o cabeçalho em português é o mesmo do HTML', () => {
-    const { document } = abrirPagina();
+  it('the Portuguese head is the same as in the HTML', () => {
+    const { document } = openPage();
 
     assert.equal(document.title, META.pt.title);
     assert.equal(document.querySelector('meta[name="description"]').content, META.pt.description);
@@ -86,22 +86,22 @@ describe('conteúdo', () => {
     assert.equal(document.documentElement.lang, META.pt.htmlLang);
   });
 
-  it('todo link interno leva a uma seção que existe', () => {
-    const { document } = abrirPagina();
-    const internos = [...document.querySelectorAll('a[href^="#"]')].map(link => link.getAttribute('href'));
+  it('every internal link leads to a section that exists', () => {
+    const { document } = openPage();
+    const internalLinks = [...document.querySelectorAll('a[href^="#"]')].map(link => link.getAttribute('href'));
 
-    assert.ok(internos.length >= 6);
+    assert.ok(internalLinks.length >= 6);
     assert.deepEqual(
-      internos.filter(destino => !document.querySelector(destino)),
+      internalLinks.filter(target => !document.querySelector(target)),
       []
     );
   });
 
-  it('o HTML adianta o carregamento de todos os módulos', () => {
-    const { document } = abrirPagina();
-    const adiantados = [...document.querySelectorAll('link[rel=modulepreload]')].map(link => link.getAttribute('href'));
-    const modulos = fs.readdirSync(new URL('../js/', import.meta.url)).map(arquivo => `js/${arquivo}`);
+  it('the HTML preloads every module', () => {
+    const { document } = openPage();
+    const preloaded = [...document.querySelectorAll('link[rel=modulepreload]')].map(link => link.getAttribute('href'));
+    const modules = fs.readdirSync(new URL('../js/', import.meta.url)).map(file => `js/${file}`);
 
-    assert.deepEqual(adiantados.sort(), modulos.sort());
+    assert.deepEqual(preloaded.sort(), modules.sort());
   });
 });

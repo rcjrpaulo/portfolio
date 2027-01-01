@@ -1,4 +1,4 @@
-// Mostra cada seção com .reveal quando 8% dela entra na tela, uma vez só.
+// Shows each .reveal section when 8% of it enters the screen, only once.
 export function revealOnScroll({ document, IntersectionObserver }) {
   const observer = new IntersectionObserver(
     entries => {

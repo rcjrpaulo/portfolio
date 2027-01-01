@@ -1,4 +1,4 @@
-// Texto da página em português → inglês. A chave é o texto exato do index.html, com os espaços normalizados.
+// Page text in Portuguese → English. The key is the exact text of index.html, with normalized spaces.
 export const TEXT_EN = {
   Sobre: 'About',
   Projetos: 'Projects',
@@ -87,7 +87,7 @@ export const TEXT_EN = {
   'Paulo Cardoso · Feito com HTML, CSS e JS — sem framework, publicado no GitHub Pages.':
     'Paulo Cardoso · Built with HTML, CSS and JS — no framework, published on GitHub Pages.',
 };
-// Texto alternativo das imagens.
+// Alternative text of the images.
 export const ALT_EN = {
   'Foto de Paulo Cardoso': 'Photo of Paulo Cardoso',
   'Te Entendo — tela de botões que falam': 'Te Entendo — tap-to-speak buttons screen',
@@ -98,7 +98,7 @@ export const ALT_EN = {
   'Imprime Aí — página inicial': 'Imprime Aí — home page',
   'Próximo Capítulo — página inicial': 'Próximo Capítulo — home page',
 };
-// O que muda no <head> em cada idioma.
+// What changes in the <head> for each language.
 export const META = {
   pt: {
     htmlLang: 'pt-BR',

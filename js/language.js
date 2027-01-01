@@ -2,10 +2,10 @@ import { ALT_EN, META, TEXT_EN } from './translations.js';
 
 const STORAGE_KEY = 'portfolio-lang';
 
-// Texto sem tradução (nome, tecnologia, número) aparece igual nos dois idiomas.
+// Text without a translation (name, technology, number) shows the same in both languages.
 export function translateText(original) {
   const text = original.trim();
-  // A quebra de linha do HTML não faz parte da chave.
+  // The line break of the HTML is not part of the key.
   const translation = TEXT_EN[text.replace(/\s+/g, ' ')];
 
   return translation ? original.replace(text, () => translation) : original;
@@ -38,7 +38,7 @@ function markActiveButton(document, language) {
   });
 }
 
-// O português é o próprio HTML: guarda o original de cada texto e volta a ele ao sair do inglês.
+// Portuguese is the HTML itself: keeps the original of each text and goes back to it when leaving English.
 export function createTranslator(document) {
   const texts = textNodes(document).map(node => ({ node, original: node.nodeValue }));
   const images = [...document.querySelectorAll('img[alt]')].map(image => ({ image, original: image.alt }));
@@ -57,7 +57,7 @@ export function createTranslator(document) {
   };
 }
 
-// O navegador pode bloquear o localStorage: a página funciona igual, só não lembra a escolha.
+// The browser may block localStorage: the page works the same, it just does not remember the choice.
 function readSavedLanguage(window) {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'pt';
@@ -70,7 +70,7 @@ function saveLanguage(window, language) {
   try {
     window.localStorage.setItem(STORAGE_KEY, language);
   } catch {
-    // Sem armazenamento não há o que fazer.
+    // Without storage there is nothing to do.
   }
 }
 

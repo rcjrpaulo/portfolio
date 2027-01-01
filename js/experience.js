@@ -1,23 +1,23 @@
-// Primeiro emprego: setembro de 2016.
+// First job: September 2016.
 const CAREER_START = { year: 2016, month: 9 };
 
-// Anos completos: o ano corrente só conta a partir do mês em que a carreira começou.
+// Complete years: the current year only counts from the month in which the career started.
 export function yearsOfExperience(now) {
   const years = now.getFullYear() - CAREER_START.year;
 
   return now.getMonth() + 1 >= CAREER_START.month ? years : years - 1;
 }
 
-// O número que está no HTML é só o valor para quem abre sem JavaScript.
+// The number in the HTML is only the value for those who open the page without JavaScript.
 export function showYearsOfExperience(document, now) {
   const years = String(yearsOfExperience(now));
 
-  document.querySelectorAll('.anos-exp').forEach(element => {
+  document.querySelectorAll('.years-experience').forEach(element => {
     element.value = years;
     element.textContent = years;
   });
 }
 
 export function showCurrentYear(document, now) {
-  document.getElementById('ano').textContent = now.getFullYear();
+  document.getElementById('current-year').textContent = now.getFullYear();
 }

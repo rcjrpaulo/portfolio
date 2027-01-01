@@ -1,100 +1,100 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 import { startLanguageSwitch, translateText } from '../js/language.js';
-import { abrirPagina, bloquearLocalStorage, texto } from './apoio.js';
+import { openPage, blockLocalStorage, textOf } from './support.js';
 
-describe('tradução de um texto', () => {
-  it('troca pelo inglês e mantém os espaços em volta', () => {
+describe('translation of a text', () => {
+  it('replaces it with English and keeps the surrounding spaces', () => {
     assert.equal(translateText(' anos'), ' years');
     assert.equal(translateText('\n  Vamos conversar\n'), "\n  Let's talk\n");
   });
 
-  it('ignora a quebra de linha que o HTML tem no meio da frase', () => {
+  it('ignores the line break the HTML has in the middle of the sentence', () => {
     assert.equal(translateText('Como esses\n      produtos são feitos'), 'How these products are built');
   });
 
-  it('deixa como está o que não tem tradução', () => {
+  it('leaves what has no translation as it is', () => {
     assert.equal(translateText('TypeScript'), 'TypeScript');
   });
 });
 
-describe('troca de idioma na página', () => {
+describe('language switch on the page', () => {
   let window, document;
-  const clicar = idioma => document.querySelector(`[data-lang=${idioma}]`).click();
-  const titulo = () => texto(document.querySelector('#sobre h2'));
-  const meta = seletor => document.querySelector(seletor).content;
-  const ativos = () => [...document.querySelectorAll('.lang-btn.active')].map(botao => botao.dataset.lang);
-  const pressionados = () =>
-    [...document.querySelectorAll('.lang-btn[aria-pressed=true]')].map(botao => botao.dataset.lang);
+  const click = language => document.querySelector(`[data-lang=${language}]`).click();
+  const heading = () => textOf(document.querySelector('#sobre h2'));
+  const meta = selector => document.querySelector(selector).content;
+  const activeButtons = () => [...document.querySelectorAll('.lang-btn.active')].map(button => button.dataset.lang);
+  const pressedButtons = () =>
+    [...document.querySelectorAll('.lang-btn[aria-pressed=true]')].map(button => button.dataset.lang);
 
-  const abrir = opcoes => {
-    ({ window, document } = abrirPagina(opcoes));
+  const open = options => {
+    ({ window, document } = openPage(options));
   };
 
-  beforeEach(() => abrir());
+  beforeEach(() => open());
 
-  it('abre em português e não muda nenhum texto do HTML', () => {
-    const antes = document.body.textContent;
+  it('opens in Portuguese and does not change any text of the HTML', () => {
+    const before = document.body.textContent;
 
     startLanguageSwitch(window);
 
-    assert.equal(document.body.textContent, antes);
+    assert.equal(document.body.textContent, before);
     assert.equal(document.documentElement.lang, 'pt-BR');
-    assert.deepEqual(ativos(), ['pt']);
+    assert.deepEqual(activeButtons(), ['pt']);
   });
 
-  it('em inglês traduz o texto, a descrição das imagens e o cabeçalho da página', () => {
+  it('in English it translates the text, the image descriptions and the page head', () => {
     startLanguageSwitch(window);
-    clicar('en');
+    click('en');
 
-    assert.equal(titulo(), 'Engineering that ships, with AI in the process');
+    assert.equal(heading(), 'Engineering that ships, with AI in the process');
     assert.equal(document.querySelector('.avatar').alt, 'Photo of Paulo Cardoso');
     assert.equal(document.documentElement.lang, 'en');
     assert.match(meta('meta[name="description"]'), /Open-source projects and free products for Brazil/);
     assert.equal(meta('meta[property="og:title"]'), 'Paulo Cardoso | Portfolio');
-    assert.deepEqual(ativos(), ['en']);
-    assert.deepEqual(pressionados(), ['en']);
+    assert.deepEqual(activeButtons(), ['en']);
+    assert.deepEqual(pressedButtons(), ['en']);
   });
 
-  it('de volta ao português, a página fica igual à original', () => {
+  it('back in Portuguese, the page is the same as the original', () => {
     startLanguageSwitch(window);
     const original = document.documentElement.outerHTML;
 
-    clicar('en');
+    click('en');
     assert.notEqual(document.documentElement.outerHTML, original);
-    clicar('pt');
+    click('pt');
 
     assert.equal(document.documentElement.outerHTML, original);
   });
 
-  it('não traduz os próprios botões de idioma', () => {
+  it('does not translate the language buttons themselves', () => {
     startLanguageSwitch(window);
-    clicar('en');
+    click('en');
 
-    assert.match(texto(document.querySelector('.lang-switch')), /ENGLISH.*PORTUGUÊS/);
+    assert.match(textOf(document.querySelector('.lang-switch')), /ENGLISH.*PORTUGUÊS/);
   });
 
-  it('lembra a escolha na próxima visita', () => {
+  it('remembers the choice on the next visit', () => {
     startLanguageSwitch(window);
-    clicar('en');
+    click('en');
     assert.equal(window.localStorage.getItem('portfolio-lang'), 'en');
 
-    abrir({ idiomaSalvo: 'en' });
+    open({ savedLanguage: 'en' });
     startLanguageSwitch(window);
     assert.equal(document.documentElement.lang, 'en');
   });
 
-  it('idioma salvo que não existe abre em português', () => {
-    abrir({ idiomaSalvo: 'fr' });
+  it('a saved language that does not exist opens in Portuguese', () => {
+    open({ savedLanguage: 'fr' });
     startLanguageSwitch(window);
 
     assert.equal(document.documentElement.lang, 'pt-BR');
   });
 
-  it('com o localStorage bloqueado a troca continua funcionando', () => {
-    bloquearLocalStorage(window);
+  it('with localStorage blocked the switch keeps working', () => {
+    blockLocalStorage(window);
     startLanguageSwitch(window);
-    clicar('en');
+    click('en');
 
     assert.equal(document.documentElement.lang, 'en');
   });

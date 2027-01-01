@@ -1,31 +1,31 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { revealOnScroll } from '../js/reveal.js';
-import { abrirPagina } from './apoio.js';
+import { openPage } from './support.js';
 
-describe('seções que aparecem ao rolar', () => {
-  it('observa todas e só mostra a que entrou na tela', () => {
-    const { window, document, rolagem } = abrirPagina();
+describe('sections that show up on scroll', () => {
+  it('observes all of them and only shows the one that entered the screen', () => {
+    const { window, document, scroll } = openPage();
     revealOnScroll(window);
-    const secoes = [...document.querySelectorAll('.reveal')];
+    const sections = [...document.querySelectorAll('.reveal')];
 
-    assert.deepEqual([...rolagem.observados], secoes);
-    assert.equal(rolagem.opcoes.threshold, 0.08);
+    assert.deepEqual([...scroll.observed], sections);
+    assert.equal(scroll.options.threshold, 0.08);
 
-    rolagem.aparecer(secoes[0], false);
+    scroll.show(sections[0], false);
     assert.equal(document.querySelectorAll('.reveal.in').length, 0);
 
-    rolagem.aparecer(secoes[1]);
-    assert.deepEqual([...document.querySelectorAll('.reveal.in')], [secoes[1]]);
+    scroll.show(sections[1]);
+    assert.deepEqual([...document.querySelectorAll('.reveal.in')], [sections[1]]);
   });
 
-  it('depois de mostrar, para de observar', () => {
-    const { window, document, rolagem } = abrirPagina();
+  it('stops observing after showing', () => {
+    const { window, document, scroll } = openPage();
     revealOnScroll(window);
-    const [primeira] = document.querySelectorAll('.reveal');
+    const [first] = document.querySelectorAll('.reveal');
 
-    rolagem.aparecer(primeira);
+    scroll.show(first);
 
-    assert.equal(rolagem.observados.has(primeira), false);
+    assert.equal(scroll.observed.has(first), false);
   });
 });
