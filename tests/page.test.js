@@ -21,6 +21,14 @@ function pageTexts({ window, document }) {
 }
 
 describe('the assembled page', () => {
+  it('serves the project screenshots from this repository, so a rename elsewhere cannot break them', () => {
+    const { document } = openPage();
+    const sources = [...document.querySelectorAll('#projetos img.shot')].map(image => image.getAttribute('src'));
+
+    assert.equal(sources.length, 7);
+    for (const source of sources) assert.ok(fs.existsSync(new URL(`../${source}`, import.meta.url)), source);
+  });
+
   it('shows the current year and the years of experience in both places', () => {
     const { window, document } = openPage();
     startPortfolio(window, new Date(2030, 0, 15));

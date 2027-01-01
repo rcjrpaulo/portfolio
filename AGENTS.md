@@ -42,6 +42,7 @@ js/translations.js   English dictionary and <head> texts
 js/experience.js     years of experience and footer year
 js/reveal.js         sections that show up on scroll
 tests/               tests; support.js opens the page in jsdom
+img/projects/        project screenshots shown on the page
 docs/screenshots/    README screenshots
 ```
 
@@ -71,7 +72,7 @@ docs/screenshots/    README screenshots
 
 - A link with `target="_blank"` carries `rel="noopener"`.
 - Text enters the DOM through `nodeValue`, `textContent` or an attribute. Do not use `innerHTML`.
-- No analytics, cookie or data submission. The photo and the screenshots come from GitHub.
+- No analytics, cookie or data submission. The photo comes from GitHub; the project screenshots are in `img/projects/`.
 
 ## Definition of Done
 

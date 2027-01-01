@@ -8,7 +8,7 @@ Portfolio page of Paulo Cardoso, Squad Lead & Specialist Software Engineer (AI E
 
 It brings together an about section, featured projects with screenshots (Te Entendo, Código do Zero, Currículo Pronto, Quanto Fica, Carteira na Mão, Imprime Aí and Próximo Capítulo), experience, skills and contact.
 
-100% static site (HTML, CSS and JavaScript, with no framework and no build), published on GitHub Pages, in Portuguese and English. The project images come from their own repositories.
+100% static site (HTML, CSS and JavaScript, with no framework and no build), published on GitHub Pages, in Portuguese and English. The project screenshots are kept in `img/projects/`.
 
 ## Examples
 
