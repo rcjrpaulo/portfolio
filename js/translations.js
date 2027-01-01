@@ -16,6 +16,10 @@ export const TEXT_EN = {
   'anos construindo e operando sistemas em produção': 'years building and running production systems',
   ', hoje liderando uma squad na Mesa Mobile Thinking em mobile, backend, pagamentos e integrações.':
     ', currently leading a squad at Mesa Mobile Thinking across mobile, backend, payments and integrations.',
+  'Liderei a': 'I led the',
+  'migração dos pagamentos de um aplicativo em produção': 'payments migration of a production app',
+  'para uma plataforma de orquestração, que passou a concentrar cartão, Pix e carteiras digitais, com antifraude, webhooks e conciliação.':
+    "to an orchestration platform, which now brings together cards, Pix (Brazil's instant payments) and digital wallets, with fraud prevention, webhooks and reconciliation.",
   'Meu trabalho recente é focado em': 'My recent work focuses on',
   'engenharia de software assistida por IA e fluxos agênticos':
     'AI-assisted software engineering and agentic workflows',

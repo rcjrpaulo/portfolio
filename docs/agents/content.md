@@ -17,5 +17,5 @@ Everything that shows in Portuguese is in `index.html`. The English is in `js/tr
 - A proper name with an accent that is not translated (such as "Código do Zero") goes into the `PROPER_NAMES` list of
   `tests/page.test.js`.
 - The `10` inside `.years-experience` is the value for those who open the page without JavaScript. The right one is calculated.
-- The project screenshots come from the `main` branch of each repository. If the file changes its name there, the image breaks here.
+- The project screenshots are copies in `img/projects/`. If a project changes its look, update the copy here.
 - Changed the appearance? Update `docs/screenshots/`.
