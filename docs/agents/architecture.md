@@ -1,47 +1,48 @@
-# Arquitetura
+# Architecture
 
-O HTML em português é o conteúdo. O JavaScript só melhora: calcula números, troca o idioma e anima a rolagem.
+The Portuguese HTML is the content. JavaScript only improves it: it calculates numbers, switches the language and animates the
+scroll.
 
 ```
-index.html ── js/main.js ── js/app.js ─┬─ experience.js   ano e anos de experiência
+index.html ── js/main.js ── js/app.js ─┬─ experience.js   year and years of experience
                                        ├─ language.js ── translations.js
                                        └─ reveal.js
 ```
 
-## Regras
+## Rules
 
-- **Cada módulo recebe o `window` ou o `document` de fora.** Só `main.js` usa o global. É isso que deixa o teste abrir a
-  página de verdade em outra janela.
-- **A ordem em `app.js` importa:** os números entram antes do idioma, porque o tradutor guarda o texto original de cada
-  nó no momento em que começa.
-- **`language.js` não conhece os textos**, só o mecanismo. Os textos estão em `translations.js`.
-- **Módulo novo** ganha uma linha `modulepreload` no `index.html`. Sem ela o navegador só descobre o arquivo depois de
-  ler quem o importa. Um teste confere.
+- **Each module receives the `window` or the `document` from outside.** Only `main.js` uses the global one. That is what lets the
+  test open the real page in another window.
+- **The order in `app.js` matters:** the numbers go in before the language, because the translator keeps the original text of each
+  node at the moment it starts.
+- **`language.js` does not know the texts**, only the mechanism. The texts are in `translations.js`.
+- **A new module** gets a `modulepreload` line in `index.html`. Without it the browser only discovers the file after reading
+  the one that imports it. A test checks this.
 
-## Como a tradução funciona
+## How the translation works
 
-1. `createTranslator` guarda cada nó de texto e cada `alt` com o valor original.
-2. Em inglês, procura o texto, sem espaços sobrando, em `TEXT_EN`. Não achou? Fica como está.
-3. Em português, devolve o original guardado. Por isso a volta é exata.
+1. `createTranslator` keeps each text node and each `alt` with the original value.
+2. In English, it looks up the text, without extra spaces, in `TEXT_EN`. Not found? It stays as it is.
+3. In Portuguese, it puts back the original it kept. That is why the way back is exact.
 
-Um parágrafo com `<span>` no meio são vários nós, e cada pedaço é uma chave.
+A paragraph with a `<span>` in the middle is made of several nodes, and each piece is a key.
 
-## Aparência
+## Appearance
 
-Uma folha de estilo, na ordem da página. Cores e raio são variáveis no `:root`. O layout muda em 640px e 720px. O tema é
-sempre escuro. As seções com `.reveal` começam invisíveis e aparecem pela classe `in`, posta por `reveal.js`: **sem
-JavaScript elas não aparecem**.
+One style sheet, in the order of the page. Colors and radius are variables on `:root`. The layout changes at 640px and 720px. The
+theme is always dark. The sections with `.reveal` start invisible and show up through the `in` class, set by `reveal.js`:
+**without JavaScript they do not show up**.
 
-## Decisões
+## Decisions
 
-- **Sem empacotador.** São seis arquivos pequenos e o Pages serve com HTTP/2. Um build traria manutenção sem ganho
-  visível.
-- **Dicionário em vez de duas páginas.** O texto fica num lugar só, mas o buscador indexa apenas o português.
+- **No bundler.** There are six small files and Pages serves them over HTTP/2. A build would bring maintenance with no visible
+  gain.
+- **A dictionary instead of two pages.** The text lives in a single place, but search engines only index the Portuguese one.
 
-## Referências
+## References
 
-- [Preload modules](https://web.dev/articles/modulepreload), web.dev: lista plana com todos os módulos
-- [Headings and sections](https://web.dev/learn/html/headings-and-sections), web.dev: um `main` por página
-- [More HTML](https://web.dev/learn/accessibility/more-html), web.dev: idioma da página e dos trechos em outra língua
+- [Preload modules](https://web.dev/articles/modulepreload), web.dev: flat list with every module
+- [Headings and sections](https://web.dev/learn/html/headings-and-sections), web.dev: one `main` per page
+- [More HTML](https://web.dev/learn/accessibility/more-html), web.dev: language of the page and of the parts in another language
 - [Test runner](https://nodejs.org/docs/latest-v22.x/api/test.html), Node.js
-- [Usage](https://html-validate.org/usage/index.html), html-validate: predefinição para conviver com o Prettier
+- [Usage](https://html-validate.org/usage/index.html), html-validate: preset to live alongside Prettier

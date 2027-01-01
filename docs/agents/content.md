@@ -1,20 +1,21 @@
-# Conteúdo
+# Content
 
-Tudo que aparece em português está no `index.html`. O inglês está em `js/translations.js`.
+Everything that shows in Portuguese is in `index.html`. The English is in `js/translations.js`.
 
-| Quero mudar | Onde |
+| I want to change | Where |
 | --- | --- |
-| Um texto | `index.html` e a chave correspondente em `TEXT_EN` |
-| O texto alternativo de uma imagem | `alt` no `index.html` e `ALT_EN` |
-| Título ou descrição da página | `<head>` do `index.html` e `META`, nas duas línguas |
-| Um projeto | Um `<article class="card">` em `#projetos`, com print, texto, tags e links |
-| Um repositório menor | Um `.item` em `.mini` |
-| Uma experiência | Um `.job` em `#experiencia` |
-| Início da carreira | `CAREER_START` em `js/experience.js` |
+| A text | `index.html` and the matching key in `TEXT_EN` |
+| The alternative text of an image | `alt` in `index.html` and `ALT_EN` |
+| Title or description of the page | `<head>` of `index.html` and `META`, in both languages |
+| A project | An `<article class="card">` in `#projetos`, with screenshot, text, tags and links |
+| A smaller repository | An `.item` in `.mini` |
+| A work experience | A `.job` in `#experiencia` |
+| Career start | `CAREER_START` in `js/experience.js` |
 
-- A chave da tradução é o texto do nó com os espaços normalizados, incluindo a pontuação do começo e do fim. Mudou o
-  português? A chave muda junto.
-- Nome próprio com acento que não se traduz (como "Código do Zero") entra na lista `NOMES` de `tests/page.test.js`.
-- O `10` dentro de `.anos-exp` é o valor para quem abre sem JavaScript. O certo é calculado.
-- Os prints dos projetos vêm da branch `main` de cada repositório. Se o arquivo mudar de nome lá, a imagem quebra aqui.
-- Mudou a aparência? Atualize `docs/prints/`.
+- The translation key is the text of the node with normalized spaces, including the punctuation at the start and at the end.
+  Changed the Portuguese? The key changes with it.
+- A proper name with an accent that is not translated (such as "Código do Zero") goes into the `PROPER_NAMES` list of
+  `tests/page.test.js`.
+- The `10` inside `.years-experience` is the value for those who open the page without JavaScript. The right one is calculated.
+- The project screenshots come from the `main` branch of each repository. If the file changes its name there, the image breaks here.
+- Changed the appearance? Update `docs/screenshots/`.

@@ -1,21 +1,21 @@
-# Testes
+# Tests
 
-`npm test` usa o test runner do Node. `npm run coverage` mede `js/` com o c8 e exige 99% em linhas, funções, desvios e
-instruções (campo `c8` do `package.json`).
+`npm test` uses the Node test runner. `npm run coverage` measures `js/` with c8 and requires 99% in lines, functions, branches and
+statements (`c8` field of `package.json`).
 
-| Arquivo | O que protege |
+| File | What it protects |
 | --- | --- |
-| `tests/experience.test.js` | Mês em que completa mais um ano, virada do ano |
-| `tests/language.test.js` | Tradução, volta exata ao português, escolha lembrada, armazenamento bloqueado |
-| `tests/reveal.test.js` | Seção aparece uma vez, só quando entra na tela |
-| `tests/page.test.js` | Página montada e conteúdo: tradução faltando ou sobrando, links internos, `modulepreload` |
+| `tests/experience.test.js` | Month in which one more year is completed, turn of the year |
+| `tests/language.test.js` | Translation, exact return to Portuguese, remembered choice, blocked storage |
+| `tests/reveal.test.js` | A section shows up once, only when it enters the screen |
+| `tests/page.test.js` | Assembled page and content: missing or leftover translation, internal links, `modulepreload` |
 
-## Convenções
+## Conventions
 
-- `abrirPagina()` (`tests/apoio.js`) carrega o `index.html` de verdade numa janela nova do jsdom, com um
-  `IntersectionObserver` simulado. `rolagem.aparecer(elemento)` diz que ele entrou na tela.
-- Data fixa sempre pelo parâmetro `now`. Não troque o relógio global.
-- `texto(elemento)` lê o texto sem as quebras de linha do HTML.
-- Os títulos são em português e dizem o comportamento.
+- `openPage()` (`tests/support.js`) loads the real `index.html` in a new jsdom window, with a simulated
+  `IntersectionObserver`. `scroll.show(element)` says that it entered the screen.
+- A fixed date always goes through the `now` parameter. Do not replace the global clock.
+- `textOf(element)` reads the text without the line breaks of the HTML.
+- The titles are in English and state the behavior. The text of the page is checked as the visitor reads it.
 
-O jsdom não calcula layout. Aparência se confere no navegador, com print antes e depois.
+jsdom does not calculate layout. Appearance is checked in the browser, with screenshots before and after.
