@@ -42,6 +42,7 @@ js/translations.js   English dictionary and <head> texts
 js/experience.js     years of experience and footer year
 js/reveal.js         sections that show up on scroll
 tests/               tests; support.js opens the page in jsdom
+img/social-card.png  preview shown when the link is shared
 img/projects/        project screenshots shown on the page
 docs/screenshots/    README screenshots
 ```
